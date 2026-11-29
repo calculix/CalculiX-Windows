@@ -66,7 +66,7 @@ already have the correct tools installed on your system.
 11) After the build has completed, you can run CCX or CGX in either of two ways:
    (a). From the MSYS shell.
    (b). From a standard Windows CMD.exe command prompt using the created
-        CalculiX-2.24-win-x64.zip or CalculiX-2.24-win-x64.7z stand-alone package.
+        CalculiX-2.24.0-win-x64.zip or CalculiX-2.24.0-win-x64.7z stand-alone package.
         This can be used on any Windows machine without access to MSYS shells or compilers.
         See the README.txt file in the generated package.
 
