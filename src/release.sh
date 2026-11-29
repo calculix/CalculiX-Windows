@@ -200,6 +200,7 @@ verify_sha256 467bde24da0ccea48260f58d3c94a84de4e027ab598a926003642f791da47ca2 $
 
 echo "Copying files to package directory ..."
 cp -rp $CALCULIX_HOME/$ARCH/install $PACKAGE_DIR/bin
+rm -f $PACKAGE_DIR/bin/LICENSE.txt
 cp -rp $CALCULIX_HOME/etc $PACKAGE_DIR
 rm -f $PACKAGE_DIR/etc/bashrc.mingw
 mkdir $PACKAGE_DIR/doc
