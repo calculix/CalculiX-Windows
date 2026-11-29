@@ -22,7 +22,7 @@ DIR=../../../SPOOLES.2.2
 
 LIBS = \
        $(DIR)/spooles.a \
-	../../../ARPACK/libarpack_MINGW64.a \
+       ../../../ARPACK/libarpack_MINGW64.a \
        ../../../pthreads-w32-2-9-1-release/Pre-built.2/lib/x64/libpthreadGC2.a -lm
 
 ccx_2.23: $(OCCXMAIN) ccx_2.23.a

@@ -203,10 +203,11 @@ build_library() {
 
             echo "### Building CalculiX CCX (sequential version) ..." >> $LOG_FILE 2>&1
             cd $BUILD_DIR/CalculiX/ccx_$CCX_VERSION/src
-            make >> $LOG_FILE 2>&1
+            ./date.pl >> $LOG_FILE 2>&1 || exit 1
+            make >> $LOG_FILE 2>&1 || exit 1
             echo "### Building CalculiX CCX (multi-threaded version) ..." >> $LOG_FILE 2>&1
             rm *.o *.a > /dev/null 2>&1
-            make -f Makefile_MT >> $LOG_FILE 2>&1
+            make -f Makefile_MT >> $LOG_FILE 2>&1 || exit 1
 
             echo "- Building CalculiX CGX ..." >> $LOG_FILE 2>&1
             cd $BUILD_DIR/CalculiX/cgx_$CGX_VERSION/src
