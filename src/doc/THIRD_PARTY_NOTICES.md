@@ -94,11 +94,16 @@ components in this package.
   developers; this repository does not establish whether that was provided.
 - The CGX 2.24 Windows compatibility files under
   `x64/patches/CalculiX/cgx_2.24/src/` include Convergent Mechanical
-  Solutions LLC copyright notices marked "all rights reserved." The
+  Solutions LLC copyright notices marked "all rights reserved." The earlier
+  (2.10) OSS_NOTICE.pdf reproduced a bConverged License Agreement stating
+  that CCX and CGX may be redistributed and modified under GPL version 2 or
+  later, and that source changes may be included or made available on
+  request. This is evidence that the GPL grant covers bConverged's CGX
+  modifications represented by these files. The agreement separately
+  prohibited redistribution of bConverged's installer and named proprietary
+  applications; those items are not included in this package. The
   [bConverged About page](https://www.bconverged.com/about.php) describes
   founder Jeff Baylor as having started Convergent Mechanical in 2003.
-  Their redistribution terms have not been established by the material in
-  this repository.
 - The `utils/` directory is covered by the notices and license texts
   distributed with the complete package. If redistributed separately, it
   must be accompanied by the applicable files from `doc/licenses/`.
