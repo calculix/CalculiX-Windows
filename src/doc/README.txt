@@ -2,7 +2,7 @@
 # Name:          README.txt
 # Description:   Installation and usage instructions for CalculiX Windows binary package
 # Author:        Cesare Guardino
-# Last modified: 29 November 2026
+# Last modified: 30 November 2026
 #
 # Copyright (C) 2016 General Electric Company
 # Copyright (C) 2022-2026 Cesare Guardino
@@ -65,3 +65,6 @@ NOTES
 -----
 1) You can also use CGX to view the results from an OpenFOAM analysis. Just run in the case directory:
        cgx -foam .
+
+2) The package contains license notices but not source archives. Source locations for this release are listed in:
+       doc\SOURCE_CODE.md

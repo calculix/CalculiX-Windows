@@ -3,7 +3,7 @@
 # Name:          release.sh
 # Description:   CalculiX binary package creation script for MINGW
 # Author:        Cesare Guardino
-# Last modified: 29 November 2026
+# Last modified: 30 November 2026
 #
 # Copyright (C) 2016 General Electric Company
 # Copyright (C) 2022-2026 Cesare Guardino
@@ -34,16 +34,6 @@ download() {
             rm -f "$destination"
             return 1
         fi
-    fi
-}
-
-verify_sha256() {
-    expected=$1
-    file=$2
-
-    if ! echo "$expected  $file" | sha256sum -c - ; then
-        echo "*** ERROR: SHA-256 verification failed for $file" >&2
-        return 1
     fi
 }
 
@@ -167,7 +157,7 @@ check_release_environment || exit 1
 
 if [ ! -d "$CALCULIX_HOME/x64/patches/CalculiX/ccx_$CCX_VERSION" ] || \
    [ ! -d "$CALCULIX_HOME/x64/patches/CalculiX/cgx_$CGX_VERSION" ] ; then
-    echo "*** ERROR: Matching CCX and CGX build patches are required to package source." >&2
+    echo "*** ERROR: Matching CCX and CGX build patches are required for this release." >&2
     exit 1
 fi
 
@@ -190,13 +180,6 @@ mkchk $CALCULIX_HOME/downloads
 download ccx_${CCX_VERSION}.pdf http://www.dhondt.de/ccx_${CCX_VERSION}.pdf || exit 1
 download cgx_${CGX_VERSION}.pdf http://www.dhondt.de/cgx_${CGX_VERSION}.pdf || exit 1
 download cgx_${CGX_VERSION}.exa.tar.bz2 http://www.dhondt.de/cgx_${CGX_VERSION}.exa.tar.bz2 || exit 1
-download ccx_${CCX_VERSION}.src.tar.bz2 http://www.dhondt.de/ccx_${CCX_VERSION}.src.tar.bz2 || exit 1
-download cgx_${CGX_VERSION}.all.tar.bz2 http://www.dhondt.de/cgx_${CGX_VERSION}.all.tar.bz2 || exit 1
-download coreutils-8.32.tar.xz https://ftp.gnu.org/gnu/coreutils/coreutils-8.32.tar.xz || exit 1
-download PKGBUILD-coreutils-8.32 https://raw.githubusercontent.com/msys2/MSYS2-packages/371a46498f5be2428994eb1b93760e61aec714f7/coreutils/PKGBUILD || exit 1
-download 001-coreutils-8.30.patch https://raw.githubusercontent.com/msys2/MSYS2-packages/371a46498f5be2428994eb1b93760e61aec714f7/coreutils/001-coreutils-8.30.patch || exit 1
-verify_sha256 4458d8de7849df44ccab15e16b1548b285224dbba5f08fac070c1c0e0bcc4cfa $CALCULIX_HOME/downloads/coreutils-8.32.tar.xz || exit 1
-verify_sha256 467bde24da0ccea48260f58d3c94a84de4e027ab598a926003642f791da47ca2 $CALCULIX_HOME/downloads/001-coreutils-8.30.patch || exit 1
 
 echo "Copying files to package directory ..."
 cp -rp $CALCULIX_HOME/$ARCH/install $PACKAGE_DIR/bin
@@ -206,16 +189,11 @@ rm -f $PACKAGE_DIR/etc/bashrc.mingw
 mkdir $PACKAGE_DIR/doc
 cp -p $CALCULIX_HOME/doc/README.txt $PACKAGE_DIR/README.txt
 cp -p $CALCULIX_HOME/doc/THIRD_PARTY_NOTICES.md $PACKAGE_DIR/doc || exit 1
+cp -p $CALCULIX_HOME/doc/SOURCE_CODE.md $PACKAGE_DIR/doc || exit 1
 cp -rp $CALCULIX_HOME/doc/licenses $PACKAGE_DIR/doc || exit 1
 cp -p $CALCULIX_HOME/downloads/ccx_${CCX_VERSION}.pdf $PACKAGE_DIR/doc || exit 1
 cp -p $CALCULIX_HOME/downloads/cgx_${CGX_VERSION}.pdf $PACKAGE_DIR/doc || exit 1
 cp -p $CALCULIX_HOME/downloads/cgx_${CGX_VERSION}.exa.tar.bz2 $PACKAGE_DIR/doc || exit 1
-mkdir $PACKAGE_DIR/doc/sources
-mkdir $PACKAGE_DIR/doc/sources/patches
-cp -p $CALCULIX_HOME/downloads/ccx_${CCX_VERSION}.src.tar.bz2 $PACKAGE_DIR/doc/sources || exit 1
-cp -p $CALCULIX_HOME/downloads/cgx_${CGX_VERSION}.all.tar.bz2 $PACKAGE_DIR/doc/sources || exit 1
-cp -rp $CALCULIX_HOME/x64/patches/CalculiX/ccx_${CCX_VERSION} $PACKAGE_DIR/doc/sources/patches || exit 1
-cp -rp $CALCULIX_HOME/x64/patches/CalculiX/cgx_${CGX_VERSION} $PACKAGE_DIR/doc/sources/patches || exit 1
 
 echo "Copying required MSYS files ..."
 mkdir $PACKAGE_DIR/utils
@@ -226,12 +204,6 @@ cp -p $MSYS_HOME/bin/rm.exe $PACKAGE_DIR/utils
 cp -p $MSYS_HOME/bin/tail.exe $PACKAGE_DIR/utils
 cp -p $MSYS_HOME/bin/tee.exe $PACKAGE_DIR/utils
 cp -p $MSYS_HOME/bin/unix2dos.exe $PACKAGE_DIR/utils
-mkdir $PACKAGE_DIR/utils/sources
-cp -p $CALCULIX_HOME/downloads/coreutils-8.32.tar.xz $PACKAGE_DIR/utils/sources || exit 1
-cp -p $CALCULIX_HOME/downloads/PKGBUILD-coreutils-8.32 $PACKAGE_DIR/utils/sources || exit 1
-cp -p $CALCULIX_HOME/downloads/001-coreutils-8.30.patch $PACKAGE_DIR/utils/sources || exit 1
-cp -p $CALCULIX_HOME/downloads/pthreads-w32-2-9-1-release.zip $PACKAGE_DIR/utils/sources || exit 1
-cp -p $CALCULIX_HOME/x64/patches/pthreads-w32-2-9-1-release/Pre-built.2/include/sched.h $PACKAGE_DIR/utils/sources/pthreads-w32-2-9-1-release-sched.h || exit 1
 
 echo "Adding packaging information ..."
 PACKAGE_INFO_LOG=$PACKAGE_DIR/etc/packageInfo.log

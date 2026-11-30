@@ -4,8 +4,9 @@ This document lists third-party software included in or used by the Windows
 x64 CalculiX 2.24 package.
 
 The license texts and copyright notices below are included for attribution
-and distribution. They are not modified. The release includes the CCX and
-CGX source archives and their Windows build patches under `doc/sources/`.
+and distribution. They are not modified. Source locations for this release
+are listed in `SOURCE_CODE.md`; source archives are not included in the
+binary package.
 
 ## Package components
 
@@ -52,16 +53,11 @@ The complete license texts distributed with this package are in the
 
 ## Source availability
 
-- The release's `utils/sources/` directory contains the GNU Coreutils 8.32
-  source archive, pinned MSYS2 package recipe, and compatibility patch.
-- The release's `doc/sources/` directory contains the CCX and CGX source
-  archives and the corresponding Windows build patches for the versions in
-  the package.
-- The release's `utils/sources/` directory also contains the
-  Pthreads-win32 2.9.1 source archive and the `sched.h` overlay used by this
-  build.
+See `SOURCE_CODE.md` for source locations for CalculiX and the third-party
+components in this package.
+
 - The MSYS2 runtime's source is based on the Cygwin
-  [`cygwin-3_1_6-release` source tag](https://sourceware.org/git/newlib-cygwin.git)
+  [`cygwin-3_1_6-release` source tag](https://sourceware.org/git/?p=newlib-cygwin.git;a=tree;hb=cygwin-3_1_6-release)
   and the patches in the [pinned MSYS2 runtime recipe](https://github.com/msys2/MSYS2-packages/tree/63bc219cc8e08fd94aa5663026c896bdfa39214e/msys2-runtime).
 - The pinned [dos2unix 7.4.1 package recipe](https://github.com/msys2/MSYS2-packages/tree/2d2e57044ea71f2ad372f851ba89633a46e979cc/dos2unix)
   identifies its upstream source archive and checksum.
@@ -101,10 +97,9 @@ The complete license texts distributed with this package are in the
   Solutions LLC copyright notices marked "all rights reserved." Their
   redistribution terms have not been established by the material in this
   repository.
-- The `utils/` directory is covered by the notices and sources distributed
-  with the complete package. If redistributed separately, it must be
-  accompanied by the applicable files from `doc/licenses/` and
-  `utils/sources/`.
+- The `utils/` directory is covered by the notices and license texts
+  distributed with the complete package. If redistributed separately, it
+  must be accompanied by the applicable files from `doc/licenses/`.
 - The `DOS2UNIX.txt` copy is the dos2unix notice installed with the utility.
   The release script no longer packages the obsolete Coreutils 5.97 and
   dos2unix 7.2.3 source archives.
